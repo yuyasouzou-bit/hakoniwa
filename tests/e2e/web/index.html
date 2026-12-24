@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="/app/app.css"><link rel="stylesheet" href="/plugin/styles.css">
+<style>html,body{margin:0;height:100%;overflow:hidden}#leaf{position:absolute;inset:0;display:flex;flex-direction:column}.view-content{flex:1;height:100%}</style></head>
+<body class="theme-light is-mobile is-tablet is-ios"><div id="leaf" class="workspace-leaf-content" data-type="hakoniwa-view"></div>
+<script>
+class Events{constructor(){this._={}}on(n,f){(this._[n]??=[]).push(f);return{n,f}}offref(r){this._[r.n]=(this._[r.n]||[]).filter(x=>x!==r.f)}trigger(n,...a){(this._[n]||[]).slice().forEach(f=>f(...a))}}
+class TFile{} class TFolder{}
+class Comp{constructor(){this.c=[]}register(f){this.c.push(f)}registerDomEvent(e,t,f,o){e.addEventListener(t,f,o)}registerEvent(){}}
+class FileView extends Comp{constructor(l){super();this.leaf=l;this.app=l.app;this.contentEl=document.createElement("div");this.contentEl.className="view-content";document.getElementById("leaf").appendChild(this.contentEl)}async onOpen(){}async onClose(){}async onLoadFile(f){this.file=f}async onUnloadFile(){}}
+class Dummy{constructor(){}open(){}register(){}addItem(){return this}addSeparator(){return this}showAtMouseEvent(){}}
+class Plugin extends Comp{constructor(a,m){super();this.app=a}registerView(t,f){this.vf=f}registerExtensions(){}addSettingTab(){}addRibbonIcon(){}addCommand(){}async loadData(){return null}async saveData(){}}
+const files=new Map();const folder=new TFolder();folder.path="N";folder.children=[];
+class Vault extends Events{getAbstractFileByPath(p){return files.get(p)??(p==="N"||p==="N/pages"?folder:null)}async read(f){return f.text}async modify(f,t){f.text=t;this.trigger("modify",f)}async create(p,t){const f=new TFile();f.path=p;f.text=t;f.parent=folder;f.basename=p.split("/").pop().split(".")[0];f.extension=p.split(".").pop();files.set(p,f);this.trigger("create",f);return f}async createFolder(){}}
+const vault=new Vault();vault.adapter={exists:async()=>false};
+const app={vault,scope:{},workspace:{getActiveViewOfType:()=>window.view,on(){}},loadLocalStorage:()=>null,saveLocalStorage(){},fileManager:{}};
+const icons=(e,n)=>{e.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg>'};
+const mod={Events,TFile,TFolder,FileView,Plugin,Modal:Dummy,PluginSettingTab:Dummy,Setting:Dummy,Menu:Dummy,Scope:Dummy,Notice:class{constructor(m){(window.notices??=[]).push(m)}},setIcon:icons,normalizePath:p=>p};
+window.errs=[];addEventListener("error",e=>errs.push(e.message+" "+e.error?.stack));addEventListener("unhandledrejection",e=>errs.push("rej "+e.reason?.stack));
+fetch("/plugin/main.js").then(r=>r.text()).then(async src=>{const m={exports:{}};new Function("module","exports","require",src)(m,m.exports,()=>mod);const P=m.exports.default;const p=new P(app,{});await p.onload();window.view=p.vf({app});await view.onOpen();const f=await vault.create("N/N.hakoniwa","");await view.onLoadFile(f);window.ready=true});
+</script></body></html>

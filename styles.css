@@ -1,0 +1,410 @@
+.workspace-leaf-content[data-type="hakoniwa-view"] .view-content.hk-view {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.hk-view {
+  --hk-accent: #2f73da;
+}
+.is-phone .hk-view .hk-area {
+  margin-bottom: var(--view-bottom-spacing, 0px);
+}
+
+/* ---------- ツールバー ---------- */
+.hk-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 2;
+}
+.hk-toolbar::-webkit-scrollbar {
+  display: none;
+}
+.hk-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.hk-group.is-hidden {
+  display: none;
+}
+.hk-pages {
+  margin-left: auto;
+}
+.hk-format {
+  padding-left: 6px;
+  border-left: 1px solid var(--background-modifier-border);
+}
+.hk-toolbar button.hk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  color: var(--text-normal);
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-radius: var(--radius-s);
+  --icon-size: 20px;
+}
+.hk-toolbar button.hk-btn:disabled {
+  opacity: 0.3;
+}
+.hk-toolbar button.hk-btn.is-active {
+  background: var(--background-modifier-active-hover, rgba(47, 115, 218, 0.16));
+  color: var(--text-accent);
+}
+@media (hover: hover) {
+  .hk-toolbar button.hk-btn:not(:disabled):hover {
+    background: var(--background-modifier-hover);
+  }
+}
+.hk-num {
+  display: flex;
+  align-items: center;
+  margin-right: 2px;
+  border-radius: var(--radius-s);
+}
+.hk-num > span {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+.hk-num button.hk-btn {
+  width: 30px;
+  --icon-size: 16px;
+}
+.hk-toolbar .hk-num input {
+  width: 46px;
+  height: 32px;
+  padding: 0 2px;
+  text-align: center;
+  font-size: 16px; /* これより小さいと、iPadで勝手に拡大される */
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.hk-num input::-webkit-inner-spin-button {
+  display: none;
+}
+.hk-num.is-warning input {
+  color: var(--text-error);
+  border-color: var(--text-error);
+}
+.hk-toolbar button.hk-color-btn {
+  position: relative;
+}
+.hk-color-btn::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--hk-color, transparent);
+  border: 1px solid var(--background-modifier-border-hover);
+}
+.hk-toolbar select.hk-font {
+  height: 34px;
+  width: 104px;
+  margin: 0 2px;
+  padding-left: 8px;
+  text-overflow: ellipsis;
+  flex: none;
+}
+.hk-save {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.hk-save.is-error {
+  color: var(--text-error);
+}
+
+/* ---------- 色 ---------- */
+.hk-popover {
+  position: absolute;
+  z-index: 20;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+.hk-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 40px);
+  gap: 4px;
+}
+.hk-palette button.hk-swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border-radius: 8px;
+  background: var(--hk-color);
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  box-shadow: none;
+}
+.hk-palette button.hk-swatch.is-active {
+  outline: 3px solid #2f73da;
+  outline-offset: 1px;
+}
+button.hk-none {
+  width: 100%;
+  height: 40px;
+  margin-top: 8px;
+}
+.hk-setting-color {
+  flex-wrap: wrap;
+}
+
+/* ---------- 紙 ---------- */
+.hk-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+.hk-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  background: var(--background-secondary);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+.hk-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.hk-page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+.hk-viewport.is-text-tool .hk-page {
+  cursor: text;
+}
+.hk-page-note {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre-line;
+  padding: 40px;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.hk-box {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-break: strict;
+  text-align: left;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-style: normal;
+  font-kerning: none;
+  tab-size: 4;
+  outline: none;
+}
+.hk-box.is-selected {
+  cursor: move;
+}
+.hk-box.is-editing {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+  caret-color: var(--hk-accent);
+}
+.hk-box.is-editing ::selection,
+.hk-box.is-editing::selection {
+  background: rgba(47, 115, 218, 0.28);
+}
+.hk-run {
+  border-radius: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hk-ghost {
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------- 選択の枠とつまみ ---------- */
+.hk-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  border: 1.5px solid var(--hk-accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.hk-frame.is-hidden {
+  display: none;
+}
+.hk-frame.is-editing {
+  border-style: dashed;
+}
+.hk-handle {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+}
+.hk-handle-grip {
+  width: 72px;
+  height: 36px;
+  margin-left: -37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: move;
+  --icon-size: 16px;
+}
+.hk-handle-grip::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 8px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--hk-accent);
+}
+.hk-handle-grip svg {
+  position: relative;
+}
+.hk-handle-l,
+.hk-handle-r {
+  top: 50%;
+  width: 36px;
+  height: 44px;
+  margin-top: -22px;
+  cursor: ew-resize;
+}
+/* 文字を押すじゃまをしないよう、枠の外側に出す */
+.hk-handle-l {
+  right: 100%;
+  margin-right: -6px;
+}
+.hk-handle-r {
+  left: 100%;
+  margin-left: -6px;
+}
+.hk-handle-l::before,
+.hk-handle-r::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 10px;
+  height: 24px;
+  border-radius: 5px;
+  background: #fff;
+  border: 2px solid var(--hk-accent);
+  box-sizing: border-box;
+}
+.hk-handle-l::before {
+  right: 2px;
+}
+.hk-handle-r::before {
+  left: 2px;
+}
+.hk-frame.is-editing .hk-handle-l,
+.hk-frame.is-editing .hk-handle-r {
+  display: none;
+}
+
+/* ---------- 表示の上に重ねるもの ---------- */
+.hk-area button.hk-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(10px + var(--safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: none;
+  box-shadow: none;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(40, 44, 52, 0.62);
+}
+.hk-pull {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(40, 44, 52, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  white-space: nowrap;
+}
+.hk-pull.is-side {
+  left: auto;
+  right: 16px;
+  bottom: 50%;
+  transform: none;
+}
+.hk-pull.is-shown {
+  opacity: 1;
+}
+.hk-pull.is-ready {
+  background: #2f73da;
+}
+.hk-fatal {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre-line;
+  line-height: 1.8;
+  color: var(--text-muted);
+  background: var(--background-primary);
+}
